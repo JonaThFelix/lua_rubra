@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Lua Rubra: O Cerco de Arvorim</title>
 <meta name="claude:search" content="Jogo de tiro em primeira pessoa em mundo aberto, desenvolvido por Jonathan Felix em versão beta. O jogador enfrenta zumbis e chefes gigantes com Desert Eagle, AK-47, sniper e faca. Campos, ruínas, raios e bombas.">
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Alegreya+Sans:wght@500;800&display=swap" rel="stylesheet">
@@ -30,11 +30,27 @@ canvas,#toque{touch-action:none}#menu{touch-action:pan-y;z-index:5}
 #breu{inset:0;background:#000;opacity:0;transition:opacity .15s}
 #cine{inset:0;display:none;border:solid #000;border-width:11vh 0;text-align:center;font:700 9vmin "Grenze Gotisch",serif;color:#e9c46a;padding-top:8vh}
 #toque{position:fixed;inset:0;display:none;-webkit-touch-callout:none}
-#toque b{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0008;border:2px solid #fff8;width:15vmin;height:15vmin;font-size:max(11px,3vmin)}
-#base{left:calc(5vmin + env(safe-area-inset-left,0px));bottom:calc(7vmin + env(safe-area-inset-bottom,0px));width:32vmin!important;height:32vmin!important}#pino{position:static!important;width:13vmin!important;height:13vmin!important;background:#fff6!important;pointer-events:none}
-#armas{position:absolute;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));display:flex;gap:6px}#armas b{position:static;border-radius:8px;width:14vmin;height:10vmin}
-.mob #vida{top:118px;bottom:auto;font-size:18px}.mob #arma{top:118px;bottom:auto;font-size:14px}.mob #arma b{font-size:22px}.mob #obj{font-size:13px}.mob #mapa{width:100px;height:100px}.mob #boss{top:64px;width:40vw}.mob .g{display:none!important}
-@media(orientation:portrait){.mob #armas{top:175px}.mob #boss{top:240px;width:80vw}}
+:root{--u:min(1vh,.56vw);--l:env(safe-area-inset-left,0px);--d:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px)}
+html,body{overscroll-behavior:none;-webkit-user-select:none;-webkit-text-size-adjust:100%}body>canvas:not(#mapa){position:fixed;left:0;top:0}
+#toque b{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0007;border:2px solid #fff9;font:800 calc(3.1*var(--u)) "Alegreya Sans",sans-serif;width:calc(14*var(--u));height:calc(14*var(--u))}
+#toque b:active{background:#e9c46acc}
+#base{left:calc(8*var(--u) + var(--l));bottom:calc(8*var(--u) + var(--b));width:calc(34*var(--u))!important;height:calc(34*var(--u))!important}
+#pino{position:static!important;width:calc(14*var(--u))!important;height:calc(14*var(--u))!important;background:#fff7!important;pointer-events:none}
+[data-k=tiro]{right:calc(8*var(--u) + var(--d));bottom:calc(22*var(--u) + var(--b));width:calc(24*var(--u))!important;height:calc(24*var(--u))!important;background:#b0001caa!important}
+[data-k=mira]{right:calc(8*var(--u) + var(--d));bottom:calc(50*var(--u) + var(--b))}
+[data-k=rec]{right:calc(17*var(--u) + var(--d));bottom:calc(5*var(--u) + var(--b))}
+[data-k=pulo]{right:calc(35*var(--u) + var(--d));bottom:calc(6*var(--u) + var(--b))}
+[data-k=gran]{right:calc(35*var(--u) + var(--d));bottom:calc(24*var(--u) + var(--b))}
+#toque [data-k=pausa]{right:calc(34*var(--u) + var(--d));top:calc(3*var(--u));width:calc(11*var(--u));height:calc(11*var(--u))}
+#armas{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(3*var(--u) + var(--b));display:flex;gap:calc(1.2*var(--u))}#toque #armas b{position:static;border-radius:8px;width:calc(17*var(--u));height:calc(11*var(--u))}
+.mob #vida{left:50%;transform:translateX(-50%);bottom:calc(23*var(--u));font-size:calc(4*var(--u));white-space:nowrap}
+.mob #arma{right:auto;left:50%;transform:translateX(-50%);bottom:calc(15*var(--u));font-size:calc(3.4*var(--u));white-space:nowrap}.mob #arma b{display:inline;font-size:calc(5*var(--u));margin-left:8px}
+.mob #obj{left:calc(10px + var(--l));top:8px;font-size:calc(3.2*var(--u));line-height:1.25}
+.mob #mapa{width:calc(28*var(--u));height:calc(28*var(--u));right:calc(3*var(--u) + var(--d));top:calc(3*var(--u))}
+.mob #boss{top:calc(3*var(--u));width:calc(62*var(--u));font-size:calc(3.4*var(--u))}.mob #msg{font-size:calc(5*var(--u))}.mob .g{display:none!important}
+#gire{display:none;position:fixed;inset:0;z-index:9;background:#0d2a20;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:24px;touch-action:none}
+@media(orientation:portrait){body.mob.jogando #gire{display:flex}}
+@media(max-height:500px){#menu{font-size:13px}#menu h1{font-size:34px;margin:0}#menu p{margin:4px 0}#menu .g{display:none!important}#menu .pers small{display:none}#menu .pers svg{width:48px}#menu .ex{margin:6px 0}#menu button{font-size:18px;padding:8px 40px}#menu.morte h1{font-size:52px}}
 @media(max-width:500px){.g{grid-template-columns:1fr}}
 @keyframes m{from{opacity:0}}@media(prefers-reduced-motion:reduce){#menu.morte{animation:none}}
 #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0d2a20d9;overflow:auto}
@@ -51,7 +67,8 @@ button{font:800 22px "Alegreya Sans",sans-serif;background:#e9c46a;color:#173a2c
 <div id="msg" class="h"></div>
 <div id="vida" class="h"></div>
 <div id="arma" class="h"></div>
-<div id="cine" class="h"></div><div id="toque"><b id="base"><b id="pino"></b></b><b data-k="tiro" style="right:calc(5vmin + env(safe-area-inset-right,0px));bottom:calc(13vmin + env(safe-area-inset-bottom,0px));width:22vmin;height:22vmin;background:#b0001caa">ATIRAR</b><b data-k="mira" style="right:calc(9vmin + env(safe-area-inset-right,0px));bottom:calc(39vmin + env(safe-area-inset-bottom,0px));width:15vmin;height:15vmin">MIRA</b><b data-k="pulo" style="right:calc(29vmin + env(safe-area-inset-right,0px));bottom:calc(5vmin + env(safe-area-inset-bottom,0px));width:15vmin;height:15vmin">PULAR</b><b data-k="gran" style="right:calc(31vmin + env(safe-area-inset-right,0px));bottom:calc(23vmin + env(safe-area-inset-bottom,0px));width:15vmin;height:15vmin">GRANADA</b><b data-k="rec" style="right:calc(27vmin + env(safe-area-inset-right,0px));bottom:calc(43vmin + env(safe-area-inset-bottom,0px));width:15vmin;height:15vmin">RECARGA</b><div id="armas"><b data-k="0">Pistola</b><b data-k="1">AK-47</b><b data-k="2">Sniper</b><b data-k="3">Faca</b><b data-k="pausa">II</b></div></div>
+<div id="cine" class="h"></div><div id="toque"><b id="base"><b id="pino"></b></b><b data-k="tiro">ATIRAR</b><b data-k="mira">MIRA</b><b data-k="pulo">PULAR</b><b data-k="gran">GRANADA</b><b data-k="rec">RECARGA</b><div id="armas"><b data-k="0">Pistola</b><b data-k="1">AK-47</b><b data-k="2">Sniper</b><b data-k="3">Faca</b></div><b data-k="pausa">II</b></div>
+<div id="gire"><div>📱↻<br><b>Vire o celular para a horizontal</b><br>O jogo continua assim que a tela estiver deitada.</div></div>
 <div id="menu"><div>
 <h1 id="tit">Lua Rubra</h1>
 <p id="txt">Bem-vindo a Arvorim, sobrevivente. Escolha seu herói e atravesse cinco cenários. São 50 abates e um chefe por fase, até enfrentar Gaverna.</p>
@@ -175,19 +192,24 @@ if(t>8){S.remove(g);cena=null;$('cine').style.display='none';fim=true;parar('Vit
 function capsula(m,x,y,z,vx){m.position.set(x,y,z);C.add(m);caps.push({m,vx,vy:rnd(0,1),t:1})}
 function perto(min,max){for(;;){const a=rnd(0,6.283),d=rnd(min,max),x=C.position.x+Math.cos(a)*d,z=C.position.z+Math.sin(a)*d;if(Math.abs(x)<115&&Math.abs(z)<115)return[x,z]}}
 function novo(){mortes=0;fem=document.querySelector('[name=p]:checked').value==='f';luva.color.set(fem?'#a8704a':'#efc29a');arma=cd=recarga=vy=spawnT=golpe=0;iniciarFase(0);fim=false}
-function parar(t,s,b,cls){rod=false;fogo=mira=false;$('menu').className=cls||'';$('toque').style.display='none';$('breu').style.opacity=0;for(const k in dedos)delete dedos[k];$('pino').style.transform='';$('luneta').style.display='none';for(const k in tecla)tecla[k]=0;$('tit').textContent=t;$('txt').textContent=s;$('ir').textContent=b;$('menu').style.display='flex';if(document.pointerLockElement)document.exitPointerLock()}
+function parar(t,s,b,cls){rod=false;fogo=mira=false;document.body.classList.remove('jogando');$('menu').className=cls||'';$('toque').style.display='none';$('breu').style.opacity=0;for(const k in dedos)delete dedos[k];$('pino').style.transform='';$('luneta').style.display='none';for(const k in tecla)tecla[k]=0;$('tit').textContent=t;$('txt').textContent=s;$('ir').textContent=b;$('menu').style.display='flex';if(document.pointerLockElement)document.exitPointerLock()}
 const dedos={},T=$('toque');
 if(matchMedia('(pointer:coarse)').matches){document.querySelector('[value=mob]').checked=true}
 T.addEventListener('pointerdown',e=>{e.preventDefault();if(!rod)return;const k=e.target.dataset.k;try{T.setPointerCapture(e.pointerId)}catch(x){}
 const d=dedos[e.pointerId]={k,x:e.clientX,y:e.clientY,tipo:k==='tiro'?'olhar':k?'':e.clientX<innerWidth*.45?'andar':'olhar'};
-if(k==='tiro'){fogo=true;if(!armas[arma].auto)atirar()}if(k==='mira')mira=!mira;if(k==='pulo')tecla.Space=1;if(k==='gran')granada();if(k==='rec')recarregar();if(k>='0'&&k<='3'){arma=+k;recarga=0;mira=false}if(k==='pausa')pausa()});
+if(d.tipo==='andar'){const q=$('base').getBoundingClientRect();d.x=q.left+q.width/2;d.y=q.top+q.height/2}if(k==='tiro'){fogo=true;if(!armas[arma].auto)atirar()}if(k==='mira')mira=!mira;if(k==='pulo')tecla.Space=1;if(k==='gran')granada();if(k==='rec')recarregar();if(k>='0'&&k<='3'){arma=+k;recarga=0;mira=false}if(k==='pausa')pausa()});
 T.addEventListener('pointermove',e=>{const d=dedos[e.pointerId];if(!d||cena)return;let x=e.clientX-d.x,y=e.clientY-d.y;
 if(d.tipo==='olhar'){const s=.006*C.fov/75;C.rotation.y-=x*s;C.rotation.x=Math.max(-1.3,Math.min(1.3,C.rotation.x-y*s));d.x=e.clientX;d.y=e.clientY}
-if(d.tipo==='andar'){const R0=Math.min(innerWidth,innerHeight)*.13,m=Math.hypot(x,y),f=Math.min(1,m/R0)/(m||1);$('pino').style.transform=`translate(${x*f*R0}px,${y*f*R0}px)`;x*=f;y*=f;tecla.KeyD=Math.max(0,x);tecla.KeyA=Math.max(0,-x);tecla.KeyS=Math.max(0,y);tecla.KeyW=Math.max(0,-y);tecla.ShiftLeft=m>R0*1.5}});
+if(d.tipo==='andar'){const R0=$('base').offsetWidth*.35,m=Math.hypot(x,y),f=Math.min(1,m/R0)/(m||1);$('pino').style.transform=`translate(${x*f*R0}px,${y*f*R0}px)`;x*=f;y*=f;tecla.KeyD=Math.max(0,x);tecla.KeyA=Math.max(0,-x);tecla.KeyS=Math.max(0,y);tecla.KeyW=Math.max(0,-y);tecla.ShiftLeft=m>R0*1.5}});
 const solta=e=>{const d=dedos[e.pointerId];if(!d)return;delete dedos[e.pointerId];if(d.k==='tiro')fogo=false;if(d.k==='pulo')tecla.Space=0;if(d.tipo==='andar'){tecla.KeyW=tecla.KeyA=tecla.KeyS=tecla.KeyD=tecla.ShiftLeft=0;$('pino').style.transform=''}};
 T.addEventListener('pointerup',solta);T.addEventListener('pointercancel',solta);
+const deitado=()=>!mob||innerWidth>innerHeight,barra=e=>{if(e.cancelable)e.preventDefault()};
+['gesturestart','gesturechange','dblclick'].forEach(n=>document.addEventListener(n,barra,{passive:false}));
+document.addEventListener('touchmove',e=>{if(rod)barra(e)},{passive:false});
+['touchstart','touchend'].forEach(n=>T.addEventListener(n,barra,{passive:false}));
+addEventListener('orientationchange',()=>{for(const k in dedos)delete dedos[k];for(const k in tecla)tecla[k]=0;fogo=false;$('pino').style.transform='';setTimeout(onresize,300)});
 function travar(){try{const p=R.domElement.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-$('ir').onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(fim)novo();rod=true;$('menu').style.display='none';$('ir').blur();mob=document.querySelector('[name=m]:checked').value==='mob';document.body.classList.toggle('mob',mob);$('toque').style.display=mob?'block':'none';if(ac&&ac.resume)ac.resume();if(mob){try{const q=document.documentElement.requestFullscreen();q&&q.catch(()=>{})}catch(e){}}else travar()};
+$('ir').onclick=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(fim)novo();rod=true;$('menu').style.display='none';$('ir').blur();mob=document.querySelector('[name=m]:checked').value==='mob';document.body.classList.toggle('mob',mob);document.body.classList.add('jogando');setTimeout(onresize,300);$('toque').style.display=mob?'block':'none';if(ac&&ac.resume)ac.resume();if(mob){try{const q=document.documentElement.requestFullscreen();q&&q.then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}else travar()};
 const pausa=()=>rod&&parar('Pausado','O vale espera por você.','Continuar');
 document.addEventListener('pointerlockchange',()=>{if(!mob&&!document.pointerLockElement)pausa()});
 addEventListener('blur',pausa);
@@ -218,7 +240,7 @@ zs.forEach(z=>Math.hypot(z.g.position.x-C.position.x,z.g.position.z-C.position.z
 
 const clock=new THREE.Clock();
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);
-if(rod&&cena)filmar(dt);else if(rod){const p=C.position,a=armas[arma];cd-=dt;msgT-=dt;if(msgT<0)$('msg').textContent='';
+if(rod&&!deitado())fogo=false;else if(rod&&cena)filmar(dt);else if(rod){const p=C.position,a=armas[arma];cd-=dt;msgT-=dt;if(msgT<0)$('msg').textContent='';
 C.rotation.y+=((tecla.ArrowLeft||0)-(tecla.ArrowRight||0))*dt*2.2;
 let f=(tecla.KeyW||tecla.ArrowUp||0)-(tecla.KeyS||tecla.ArrowDown||0),l=(tecla.KeyD||0)-(tecla.KeyA||0);const n=Math.max(1,Math.hypot(f,l)),v=(tecla.ShiftLeft?10:6)*(fem?1.12:1)*dt/n,s=Math.sin(C.rotation.y),c=Math.cos(C.rotation.y);
 p.x+=(-s*f+c*l)*v;p.z+=(-c*f-s*l)*v;empurrar(p,.4);
@@ -237,7 +259,7 @@ if(vida<=0&&!fim){fim=true;$('boss').style.display='none';som(160,2.5,.4,'sawtoo
 coice=Math.max(0,coice-dt*.6);flashT-=dt;golpe=Math.max(0,golpe-dt);const ads=mira&&!recarga&&armas[arma].zoom,lun=ads&&arma===2,g=Math.sin(golpe/.3*Math.PI);
 C.fov+=((ads?armas[arma].zoom:C.aspect<1?88:75)-C.fov)*Math.min(1,dt*14);C.updateProjectionMatrix();$('luneta').style.display=lun?'block':'none';$('mira').style.display=ads?'none':'block';
 const rp=recarga?1-recarga/armas[arma].rec:0,inc=recarga?Math.sin(rp*Math.PI):0;
-modelos.forEach((m,i)=>{m.visible=i===arma&&!lun;m.position.set(ads?0:Math.min(.27,C.aspect*.28)-g*.3,ads?-.15:-.25+inc*.04+(f||l?Math.sin(clock.elapsedTime*10)*.012:0),-.6+coice-g*.5);m.rotation.set(inc*.35,g*.9,inc*.6);const pg=m.userData.pg;pg.visible=!recarga||rp>.45;pg.position.y=recarga&&rp<.8?-(.8-rp)*1.1:0;m.userData.f.visible=flashT>0});
+modelos.forEach((m,i)=>{m.visible=i===arma&&!lun;m.position.set(ads?0:Math.min(.27,C.aspect*.28)-g*.3,ads?-.15:-.25+inc*.04+(f||l?Math.sin(clock.elapsedTime*10)*.012:0),-.6+coice-g*.5);m.rotation.set(inc*.35,g*.9,inc*.6);m.scale.setScalar(mob?.75:1);const pg=m.userData.pg;pg.visible=!recarga||rp>.45;pg.position.y=recarga&&rp<.8?-(.8-rp)*1.1:0;m.userData.f.visible=flashT>0});
 $('dano').style.opacity=Math.max(0,$('dano').style.opacity-dt*2);
 $('vida').textContent='♥'.repeat(Math.max(0,Math.ceil(vida/10)));
 $('arma').innerHTML=a.n+'<b>'+(a.faca?'corpo a corpo':(recarga?'...':a.mun)+' / '+(a.res===Infinity?'∞':a.res))+'</b>';
