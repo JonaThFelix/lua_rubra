@@ -234,7 +234,7 @@ O projeto não usa arquivos de imagem ou áudio: modelos, texturas e sons são c
 4. **Celular e atmosfera:** controles de toque, chefes com visual próprio, barra de vida dos zumbis, trilha sombria e cena final.
 5. **Ajuste:** o apagão da tela durante os chefes foi trocado por uma tremida.
 
-O jogo foi idealizado e dirigido por Jonathan Felix, com o código desenvolvido com auxílio do Claude, assistente de IA da Anthropic.
+O jogo foi idealizado e dirigido por Jonathan Felix.
 
 ---
 
